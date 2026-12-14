@@ -60,9 +60,13 @@ h1, h2, h3 { font-family: var(--serif); }
 .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; list-style: none; margin: 0; padding: 0; counter-reset: module; }
 .module { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(160deg, rgba(196, 167, 255, .07), rgba(17, 22, 39, .2) 55%); counter-increment: module; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .module:hover { border-color: rgba(196, 167, 255, .6); box-shadow: 0 0 22px rgba(167, 139, 250, .18); transform: translateY(-2px); }
-.module-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+.module-top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; margin-bottom: 20px; }
 .module-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(196, 167, 255, .45); border-radius: 50%; color: var(--accent); background: rgba(196, 167, 255, .06); }
 .module-icon svg { width: 26px; height: 26px; }
+/* Project logos (UNICORN, CAMPFIRE) sit in a slightly larger light disc */
+.module-icon.logo { width: 64px; height: 64px; overflow: hidden; border: 2px solid rgba(196, 167, 255, .55); background: #fcf9fb; }
+.module-icon.logo img { width: 100%; height: 100%; object-fit: contain; }
+.module-icon.logo.campfire img { padding: 7px; }
 .module-num { color: rgba(196, 167, 255, .5); font: 2rem/1 var(--serif); }
 .module-num::before { content: counter(module, decimal-leading-zero); }
 .module h3 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.25; }
@@ -215,9 +219,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
 
           <li class="module">
             <div class="module-top">
-              <span class="module-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7zM5 3l.5 1.3 1.3.5-1.3.5L5 6.6l-.5-1.3-1.3-.5 1.3-.5z"/></svg>
-              </span>
+              <span class="module-icon logo unicorn"><img src="images/modules/unicorn.png" alt="UNICORN logo"></span>
               <span class="module-num" aria-hidden="true"></span>
             </div>
             <div class="module-body">
@@ -230,9 +232,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted)
 
           <li class="module">
             <div class="module-top">
-              <span class="module-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2 1-3.3 2-4.3.2 1.6 1 2.6 2 3C11 9 11 6 12 3z"/><path d="M4.5 21 19.5 18M4.5 18l15 3"/></svg>
-              </span>
+              <span class="module-icon logo campfire"><img src="images/modules/campfire.png" alt="CAMPFIRE logo"></span>
               <span class="module-num" aria-hidden="true"></span>
             </div>
             <div class="module-body">
